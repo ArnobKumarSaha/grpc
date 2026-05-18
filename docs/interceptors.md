@@ -3,7 +3,7 @@
 Interceptors are middleware for gRPC — they run before (and after) every RPC handler, without you touching the handler itself.
 
 **Unary interceptor** — wraps single request/response calls (what we use here).
-**Stream interceptor** — wraps streaming calls (not covered yet).
+**Stream interceptor** — wraps streaming calls. See [server-streaming.md](server-streaming.md) for the stream auth interceptor.
 
 ---
 

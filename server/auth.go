@@ -25,6 +25,18 @@ func UnaryServerInterceptor() grpc.UnaryServerInterceptor {
 	}
 }
 
+func StreamServerInterceptor() grpc.StreamServerInterceptor {
+	expectedUser := os.Getenv("GRPC_USERNAME")
+	expectedPassword := os.Getenv("GRPC_PASSWORD")
+
+	return func(srv any, ss grpc.ServerStream, info *grpc.StreamServerInfo, handler grpc.StreamHandler) error {
+		if err := authorize(ss.Context(), expectedUser, expectedPassword); err != nil {
+			return status.Errorf(codes.Unauthenticated, "invalid auth: %v", err)
+		}
+		return handler(srv, ss)
+	}
+}
+
 func authorize(ctx context.Context, expectedUser, expectedPass string) error {
 	md, ok := metadata.FromIncomingContext(ctx)
 	if !ok {

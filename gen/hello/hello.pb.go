@@ -118,9 +118,10 @@ const file_hello_hello_proto_rawDesc = "" +
 	"\x04name\x18\x01 \x01(\tR\x04name\"&\n" +
 	"\n" +
 	"HelloReply\x12\x18\n" +
-	"\amessage\x18\x01 \x01(\tR\amessage2=\n" +
+	"\amessage\x18\x01 \x01(\tR\amessage2y\n" +
 	"\aGreeter\x122\n" +
-	"\bSayHello\x12\x13.hello.HelloRequest\x1a\x11.hello.HelloReplyB*Z(github.com/ArnobKumarSaha/grpc/gen/hellob\x06proto3"
+	"\bSayHello\x12\x13.hello.HelloRequest\x1a\x11.hello.HelloReply\x12:\n" +
+	"\x0eSayHelloStream\x12\x13.hello.HelloRequest\x1a\x11.hello.HelloReply0\x01B*Z(github.com/ArnobKumarSaha/grpc/gen/hellob\x06proto3"
 
 var (
 	file_hello_hello_proto_rawDescOnce sync.Once
@@ -141,9 +142,11 @@ var file_hello_hello_proto_goTypes = []any{
 }
 var file_hello_hello_proto_depIdxs = []int32{
 	0, // 0: hello.Greeter.SayHello:input_type -> hello.HelloRequest
-	1, // 1: hello.Greeter.SayHello:output_type -> hello.HelloReply
-	1, // [1:2] is the sub-list for method output_type
-	0, // [0:1] is the sub-list for method input_type
+	0, // 1: hello.Greeter.SayHelloStream:input_type -> hello.HelloRequest
+	1, // 2: hello.Greeter.SayHello:output_type -> hello.HelloReply
+	1, // 3: hello.Greeter.SayHelloStream:output_type -> hello.HelloReply
+	2, // [2:4] is the sub-list for method output_type
+	0, // [0:2] is the sub-list for method input_type
 	0, // [0:0] is the sub-list for extension type_name
 	0, // [0:0] is the sub-list for extension extendee
 	0, // [0:0] is the sub-list for field type_name
