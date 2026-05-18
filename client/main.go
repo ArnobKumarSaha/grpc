@@ -17,14 +17,14 @@ func main() {
 		name = os.Args[1]
 	}
 
-	interceptor, err := UnaryClientInterceptor()
+	authInterceptor, err := UnaryClientInterceptor()
 	if err != nil {
 		log.Fatalf("auth: %v", err)
 	}
 
 	conn, err := grpc.NewClient("localhost:50051",
 		grpc.WithTransportCredentials(insecure.NewCredentials()),
-		grpc.WithUnaryInterceptor(interceptor),
+		grpc.WithUnaryInterceptor(authInterceptor),
 	)
 	if err != nil {
 		log.Fatalf("connect: %v", err)
