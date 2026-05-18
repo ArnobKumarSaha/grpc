@@ -17,7 +17,15 @@ func main() {
 		name = os.Args[1]
 	}
 
-	conn, err := grpc.NewClient("localhost:50051", grpc.WithTransportCredentials(insecure.NewCredentials()))
+	interceptor, err := UnaryClientInterceptor()
+	if err != nil {
+		log.Fatalf("auth: %v", err)
+	}
+
+	conn, err := grpc.NewClient("localhost:50051",
+		grpc.WithTransportCredentials(insecure.NewCredentials()),
+		grpc.WithUnaryInterceptor(interceptor),
+	)
 	if err != nil {
 		log.Fatalf("connect: %v", err)
 	}

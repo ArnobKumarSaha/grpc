@@ -23,7 +23,7 @@ func main() {
 	if err != nil {
 		log.Fatalf("listen: %v", err)
 	}
-	s := grpc.NewServer()
+	s := grpc.NewServer(grpc.UnaryInterceptor(UnaryServerInterceptor()))
 	pb.RegisterGreeterServer(s, &server{})
 	log.Println("server listening on :50051")
 	if err := s.Serve(lis); err != nil {
